@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playbook do Gringo™ - O Sistema Americano de Escalar Negócios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a25;
+            --accent-gold: #d4af37;
+            --accent-gold-light: #f4d03f;
+            --accent-blue: #3b82f6;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6b6b7b;
+            --gradient-gold: linear-gradient(135deg, #d4af37 0%, #f4d03f 50%, #d4af37 100%);
+            --gradient-dark: linear-gradient(180deg, #0a0a0f 0%, #12121a 100%);
+            --border-subtle: rgba(212, 175, 55, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Noise Texture Overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--border-subtle);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            font-weight: 500;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            background: 
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+                var(--bg-primary);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(to top, var(--bg-primary), transparent);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3.5rem, 10vw, 7rem);
+            line-height: 0.95;
+            margin: 24px 0;
+            letter-spacing: -0.02em;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero h1 .highlight {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 36px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--gradient-gold);
+            color: #000;
+            box-shadow: 0 4px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            margin-top: 60px;
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .hero-image-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 
+                0 0 0 1px rgba(212, 175, 55, 0.1),
+                0 20px 80px rgba(0, 0, 0, 0.5),
+                0 0 100px rgba(212, 175, 55, 0.1);
+        }
+
+        .hero-image-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-mockup {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mockup-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 40px;
+            width: 100%;
+        }
+
+        .mockup-card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .mockup-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .mockup-card:nth-child(1) { animation: floatUp 3s ease-in-out infinite; }
+        .mockup-card:nth-child(2) { animation: floatUp 3s ease-in-out 0.5s infinite; }
+        .mockup-card:nth-child(3) { animation: floatUp 3s ease-in-out 1s infinite; }
+
+        @keyframes floatUp {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .mockup-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .mockup-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: auto;
+        }
+
+        .mockup-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--accent-gold);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 120px 20px;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--border-subtle);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+        }
+
+        /* Features Section */
+        .features {
+            background: var(--bg-secondary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-gold);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-subtle);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 2rem;
+        }
+
+        .feature-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Steps Section */
+        .steps {
+            background: 
+                radial-gradient(ellipse 60% 40% at 50% 100%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                var(--bg-primary);
+        }
+
+        .steps-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .steps-header .section-subtitle {
+            margin: 0 auto;
+        }
+
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .step-item {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .step-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 6rem;
+            color: var(--bg-card);
+            -webkit-text-stroke: 2px var(--accent-gold);
+            line-height: 1;
+            opacity: 0.6;
+        }
+
+        .step-content h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .step-content p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .step-visual {
+            width: 200px;
+            height: 200px;
+            background: var(--bg-card);
+            border-radius: 24px;
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--bg-secondary);
+            overflow: hidden;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .testimonials-header .section-subtitle {
+            margin: 0 auto;
+        }
+
+        .testimonial-track {
+            display: flex;
+            gap: 30px;
+            animation: scroll 30s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .testimonial-card {
+            min-width: 400px;
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .testimonial-stars {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .testimonial-info h4 {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .testimonial-info span {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Creator Section */
+        .creator {
+            background: var(--bg-primary);
+        }
+
+        .creator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .creator-image {
+            position: relative;
+        }
+
+        .creator-photo {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: var(--bg-card);
+            border-radius: 24px;
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            color: var(--text-muted);
+        }
+
+        .creator-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--gradient-gold);
+            color: #000;
+            padding: 20px 30px;
+            border-radius: 16px;
+            font-weight: 700;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .creator-content blockquote {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            position: relative;
+            padding-left: 30px;
+            border-left: 3px solid var(--accent-gold);
+        }
+
+        .creator-content .author {
+            font-weight: 600;
+            color: var(--accent-gold);
+            margin-bottom: 30px;
+        }
+
+        .creator-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: left;
+        }
+
+        .stat-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            color: var(--accent-gold);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: 
+                radial-gradient(ellipse 80% 60% at 50% 50%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+                var(--bg-secondary);
+            text-align: center;
+            padding: 150px 20px;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            line-height: 1;
+            margin-bottom: 24px;
+        }
+
+        .cta h2 .highlight {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-primary);
+            padding: 60px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+        }
+
+        .footer-logo span {
+            color: var(--accent-gold);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-copy {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .creator-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .step-item {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .step-number {
+                font-size: 4rem;
+            }
+
+            .step-visual {
+                margin: 0 auto;
+                width: 150px;
+                height: 150px;
+            }
+
+            .testimonial-card {
+                min-width: 300px;
+            }
+
+            .mockup-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .creator-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">Método Exclusivo</div>
+            
+            <h1>
+                O Sistema Americano de<br>
+                <span class="highlight">Escalar Negócios</span>
+            </h1>
+            
+            <p class="hero-subtitle">
+                Descubra o playbook completo que usei trabalhando 4 anos com empresas americanas para faturar múltiplos 7 dígitos. Sem teoria, só o que funciona de verdade.
+            </p>
+            
+            <div class="hero-cta">
+                <a href="#" class="btn btn-primary">
+                    Quero Acesso Agora
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="#como-funciona" class="btn btn-secondary">
+                    Ver Como Funciona
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-image-container">
+                <div class="hero-mockup">
+                    <div class="mockup-grid">
+                        <div class="mockup-card">
+                            <div class="mockup-icon">📈</div>
+                            <div>
+                                <div class="mockup-label">ROI Médio</div>
+                                <div class="mockup-value">847%</div>
+                            </div>
+                        </div>
+                        <div class="mockup-card">
+                            <div class="mockup-icon">🎯</div>
+                            <div>
+                                <div class="mockup-label">Taxa de Conversão</div>
+                                <div class="mockup-value">12.4%</div>
+                            </div>
+                        </div>
+                        <div class="mockup-card">
+                            <div class="mockup-icon">💰</div>
+                            <div>
+                                <div class="mockup-label">Faturamento Gerado</div>
+                                <div class="mockup-value">R$47M+</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <span class="section-badge">Por que funciona</span>
+            <h2 class="section-title">O Único Sistema Que Você Precisa</h2>
+            <p class="section-subtitle">
+                Tudo que aprendi em anos trabalhando com as maiores empresas de marketing digital dos EUA, condensado em um sistema prático e replicável.
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🇺🇸</div>
+                    <h3>Mentalidade Gringa</h3>
+                    <p>Pense em décadas, não em meses. Aprenda a construir ativos que geram resultados consistentes no longo prazo, não só picos de faturamento.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔥</div>
+                    <h3>Funil Americano</h3>
+                    <p>O sistema de funis que gerou milhões de dólares para Six Pack Shortcuts e outras gigantes do marketing direto americano.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Automação com IA</h3>
+                    <p>Integre inteligência artificial no seu negócio para escalar sem aumentar proporcionalmente seus custos operacionais.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Alavancagem Matemática</h3>
+                    <p>Entenda os números que realmente importam e como pequenas melhorias geram resultados exponenciais no seu faturamento.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎬</div>
+                    <h3>Direct Response</h3>
+                    <p>Copywriting e criação de ofertas irresistíveis que vendem. Nada de branding vago, só resultados mensuráveis.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Escala Previsível</h3>
+                    <p>Transforme seu negócio em uma máquina previsível de aquisição de clientes com tráfego pago e orgânico trabalhando juntos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section class="steps" id="como-funciona">
+        <div class="container">
+            <div class="steps-header">
+                <span class="section-badge">Simples e Direto</span>
+                <h2 class="section-title">Como o Playbook Funciona</h2>
+                <p class="section-subtitle">
+                    Um sistema em 3 fases para você implementar no seu negócio e começar a ver resultados reais.
+                </p>
+            </div>
+
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Diagnóstico do Gringo</h3>
+                        <p>Analise seu negócio com a mesma metodologia usada em empresas que faturam 8 dígitos por ano nos EUA. Identifique os gargalos invisíveis que estão travando seu crescimento.</p>
+                    </div>
+                    <div class="step-visual">🔍</div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Implementação do Sistema</h3>
+                        <p>Monte seu funil americano, configure suas automações e estruture sua operação para escalar. Templates prontos, scripts validados e processos documentados.</p>
+                    </div>
+                    <div class="step-visual">⚙️</div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Escala e Otimização</h3>
+                        <p>Injete tráfego pago, otimize suas conversões e escale seu faturamento de forma previsível. Acompanhe as métricas que realmente importam.</p>
+                    </div>
+                    <div class="step-visual">📈</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="testimonials-header">
+                <span class="section-badge">Resultados Reais</span>
+                <h2 class="section-title">O Que Estão Dizendo</h2>
+                <p class="section-subtitle">
+                    Empresários e profissionais de marketing que implementaram o sistema e tiveram resultados.
+                </p>
+            </div>
+        </div>
+
+        <div class="testimonial-track">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Implementei o funil americano no meu negócio de infoprodutos e em 60 dias meu faturamento triplicou. O Rodrigo entrega muito mais do que promete."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">MC</div>
+                    <div class="testimonial-info">
+                        <h4>Marcos Costa</h4>
+                        <span>Infoprodutor</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"A mentalidade de pensar em décadas mudou completamente minha forma de ver negócios. Parei de correr atrás de hacks e comecei a construir algo sólido."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">AS</div>
+                    <div class="testimonial-info">
+                        <h4>Ana Silva</h4>
+                        <span>CEO, Agência Digital</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"As automações com IA que aprendi no playbook economizam pelo menos 20 horas por semana da minha equipe. ROI absurdo."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">RF</div>
+                    <div class="testimonial-info">
+                        <h4>Ricardo Ferreira</h4>
+                        <span>Gestor de Tráfego</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Finalmente entendi o que significa alavancagem matemática. Apliquei no meu e-commerce e saí de R$80k para R$300k/mês em 4 meses."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">JP</div>
+                    <div class="testimonial-info">
+                        <h4>Julia Prado</h4>
+                        <span>E-commerce Owner</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Duplicate for infinite scroll -->
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Implementei o funil americano no meu negócio de infoprodutos e em 60 dias meu faturamento triplicou. O Rodrigo entrega muito mais do que promete."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">MC</div>
+                    <div class="testimonial-info">
+                        <h4>Marcos Costa</h4>
+                        <span>Infoprodutor</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"A mentalidade de pensar em décadas mudou completamente minha forma de ver negócios. Parei de correr atrás de hacks e comecei a construir algo sólido."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">AS</div>
+                    <div class="testimonial-info">
+                        <h4>Ana Silva</h4>
+                        <span>CEO, Agência Digital</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"As automações com IA que aprendi no playbook economizam pelo menos 20 horas por semana da minha equipe. ROI absurdo."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">RF</div>
+                    <div class="testimonial-info">
+                        <h4>Ricardo Ferreira</h4>
+                        <span>Gestor de Tráfego</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Finalmente entendi o que significa alavancagem matemática. Apliquei no meu e-commerce e saí de R$80k para R$300k/mês em 4 meses."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">JP</div>
+                    <div class="testimonial-info">
+                        <h4>Julia Prado</h4>
+                        <span>E-commerce Owner</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Creator Section -->
+    <section class="creator">
+        <div class="container">
+            <div class="creator-grid">
+                <div class="creator-image">
+                    <div class="creator-photo">👤</div>
+                    <div class="creator-badge">+14 anos de experiência</div>
+                </div>
+
+                <div class="creator-content">
+                    <span class="section-badge">Quem Criou</span>
+                    <h2 class="section-title">Rodrigo - O Gringo</h2>
+                    
+                    <blockquote>
+                        "Nasci na Suécia, cresci fora do Brasil e trabalhei 4 anos exclusivamente com americanos. Isso me deu uma perspectiva única sobre como construir negócios que realmente escalam."
+                    </blockquote>
+                    <p class="author">— Rodrigo, Fundador da Mente de Gringo™</p>
+
+                    <p class="section-subtitle">
+                        Desde 2011 no marketing digital, aprendi técnicas diretamente com as maiores empresas de marketing direto dos EUA, incluindo Six Pack Shortcuts. Hoje aplico tudo isso para ajudar empresários brasileiros a pensar diferente e escalar seus negócios.
+                    </p>
+
+                    <div class="creator-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">2011</div>
+                            <div class="stat-label">No Marketing Digital</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">R$47M+</div>
+                            <div class="stat-label">Faturamento Gerado</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">500+</div>
+                            <div class="stat-label">Empresários Treinados</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-content">
+            <span class="section-badge">Comece Agora</span>
+            <h2>
+                Pronto Para Pensar<br>
+                <span class="highlight">Como Um Gringo?</span>
+            </h2>
+            <p>
+                Acesse o Playbook do Gringo e comece a implementar hoje o sistema que já gerou milhões para empresas no Brasil e nos EUA.
+            </p>
+            <a href="#" class="btn btn-primary">
+                Quero Acesso ao Playbook
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                Playbook do <span>Gringo</span>™
+            </div>
+            <div class="footer-links">
+                <a href="#">Termos de Uso</a>
+                <a href="#">Política de Privacidade</a>
+                <a href="#">Suporte</a>
+            </div>
+            <div class="footer-copy">
+                © 2025 Mente de Gringo™. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Animate elements on scroll
+        document.querySelectorAll('.feature-card, .step-item, .creator-grid > *').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
